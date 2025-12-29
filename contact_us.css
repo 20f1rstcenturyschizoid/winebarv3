@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'EB Garamond', serif;
+    background-image: url("https://media.discordapp.net/attachments/1454077742717997059/1454801092100755563/wine1.png?ex=69526899&is=69511719&hm=6c5a9ffcbfe4e126b5bde64cb8806676b16da5731840f15b782ae294d47bc250&=&format=webp&quality=lossless&width=1240&height=826");
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar {
+    background-color: rgb(240, 237, 219);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-brand {
+    font-family: "Pinyon Script", cursive;
+    font-size: 40px;
+    color: rgb(26, 0, 0);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.navbar a {
+    color: rgb(26, 0, 0);
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar a:hover {
+    background-color: rgb(207, 205, 191);
+    border-radius: 4px;
+}
+
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 70px);
+    padding: 20px;
+}
+
+.info-panel {
+    background-color: rgba(26, 0, 0, 0.8);
+    color: rgb(207, 205, 191);
+    padding: 40px;
+    max-width: 600px;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.info-panel h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgb(207, 205, 191);
+    padding-bottom: 10px;
+}
+
+.info-panel h2 {
+    font-size: 24px;
+    margin: 25px 0 15px;
+}
+
+.info-panel p {
+    margin-bottom: 15px;
+}
+
+.contact-info {
+    margin: 30px 0;
+    text-align: left;
+}
+
+.contact-form {
+    margin: 30px 0;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgb(207, 205, 191);
+    border-radius: 4px;
+    background-color: rgba(240, 237, 219, 0.9);
+    color: rgb(26, 0, 0);
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: rgb(207, 205, 191);
+    background-color: rgb(240, 237, 219);
+}
+
+.submit-btn {
+    background-color: rgb(207, 205, 191);
+    color: rgb(26, 0, 0);
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-family: 'EB Garamond', serif;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: rgb(190, 188, 175);
+}
+
+.address {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(207, 205, 191);
+}
+
+.map-link {
+    color: #9b59b6;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.map-link:hover {
+    color: #8e44ad;
+    text-decoration: underline;
+}
+
+.map-link:visited {
+    color: #f39c12;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .info-panel {
+        padding: 20px;
+        margin: 10px;
+    }
+}

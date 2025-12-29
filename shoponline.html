@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wine Cellar - Shop</title>
+    <link rel="stylesheet" href="shoponline.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-brand">The Cellar House</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="contact us.html">Contact us</a></li>
+    </ul>
+</nav>
+
+
+    <!-- PRODUCT GRID -->
+    <div class="catalogue">
+
+        <div class="wine-card" data-name="Jean Bougard" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="whitw.jpg">
+            <h3 class="wine-name">Jean Bougard</h3>
+            <img src="whitw.jpg">
+            <p>White Wine</p>
+            <p>SPECS: Light, Floral, Citrusy</p>
+            <p>AGE: 7</p>
+        </div>
+
+        <div class="wine-card" data-name="Principal" data-specs="Bold, Fruity" data-age="13" data-type="Red Wine" data-price="24.99" data-img="redwinew.webp">
+            <h3 class="wine-name">Principal</h3>
+            <img src="redwinew.webp">
+            <p>Red Wine</p>
+            <p>SPECS: Bold, Fruity</p>
+            <p>AGE: 13</p>
+        </div>
+
+        <div class="wine-card" data-name="Le Rose" data-specs="Semi-sweet, Dry, Light" data-age="3" data-type="Rosé Wine" data-price="21.50" data-img="rosew.avif">
+            <h3 class="wine-name">Le Rose</h3>
+            <img src="rosew.avif">
+            <p>Rosé Wine</p>
+            <p>SPECS: Semi-sweet, Dry, Light</p>
+            <p>AGE: 3</p>
+        </div>
+
+
+<div class="wine-card" data-name="goldmoet" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="goldmoet.jpg">
+    <h3 class="wine-name">Moet & Chandon</h3>
+    <img src="goldmoet.jpg">
+    <p>MARK: Champagne</p>
+    <p>SPECS: Light, Floral, Citrusy</p>
+    <p>AGE: 7</p>
+</div>
+
+
+<div class="wine-card" data-name="barteblack" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="barteblack.png">
+    <h3 class="wine-name">Bartenura</h3>
+    <img src="barteblack.png">
+    <p>Semi Sweet Red Wine</p>
+    <p>SPECS: Light, Floral, Citrusy</p>
+    <p>AGE: 7</p>
+</div>
+
+
+<div class="wine-card" data-name="bartred" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="bartred.gif">
+    <h3 class="wine-name">Bartenura</h3>
+    <img src="bartred.gif">
+    <p>Sweet Red Wine</p>
+    <p>SPECS: Light, Floral, Citrusy</p>
+    <p>AGE: 7</p>
+</div>
+
+
+<div class="wine-card" data-name="blackdom" data-specs="Light, Floral, Citrusy" data-age="7" data-type="White Wine" data-price="19.99" data-img="blackdom.jpg">
+    <h3 class="wine-name">Dom Perignon</h3>
+    <img src="blackdom.jpg">
+    <p>Champagne</p>
+    <p>SPECS: Light, Floral, Citrusy</p>
+    <p>AGE: 7</p>
+</div>
+    </div>
+
+
+    <div class="checkout-bg" id="checkoutPanel">
+        <div class="checkout-panel">
+            <span class="close-checkout" id="closeCheckout">✕</span>
+            <img id="checkout-img" src="">
+            <div class="checkout-info">
+                <h2 id="checkout-name"></h2>
+                <p id="checkout-specs"></p>
+                <p id="checkout-type"></p>
+                <p><strong>Price: $<span id="checkout-price"></span></strong></p>
+                <label>Quantity:</label>
+                <input type="number" id="checkout-quantity" min="1" value="1">
+                <p><strong>Total: $<span id="checkout-total"></span></strong></p>
+                <button class="buy-btn">Purchase Now</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+
+let p=0,
+
+P=document.getElementById("checkoutPanel"),
+
+B=document.getElementById("purchaseBar"),
+
+I=document.getElementById("checkout-img"),
+
+N=document.getElementById("checkout-name"),
+
+S=document.getElementById("checkout-specs"),
+
+T=document.getElementById("checkout-type"),
+
+R=document.getElementById("checkout-price"),
+
+Q=document.getElementById("checkout-quantity"),
+
+L=document.getElementById("checkout-total");
+
+
+document.querySelectorAll(".wine-card").forEach(c=>{
+
+
+c.onclick=()=>{
+    p=+c.dataset.price;
+
+    I.src=c.dataset.img;
+
+    N.textContent=c.dataset.name;
+
+    S.textContent=c.dataset.specs;
+
+    T.textContent=c.dataset.type;
+
+    R.textContent=p.toFixed(2);
+
+    Q.value=1;
+
+    L.textContent=p.toFixed(2);
+
+    P.style.display="flex";
+
+};
+
+});
+
+Q.oninput=()=>L.textContent=(p*(Q.value||1)).toFixed(2);
+
+
+
+document.getElementById("closeCheckout").onclick=()=>P.style.display="none";
+
+
+
+
+window.onclick=e=>e.target===P?P.style.display="none":0;
+
+
+
+document.querySelector(".buy-btn").onclick=()=>{
+
+
+P.style.display="none";
+
+
+
+B.style.display="block";
+
+
+B.style.opacity=1;
+
+
+setTimeout(()=>B.style.opacity=0,2000);
+
+
+setTimeout(()=>B.style.display="none",2600);
+};
+</script>
+
+
+
+</body>
+</html>
